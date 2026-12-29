@@ -11,6 +11,7 @@ We take a list of requirements and compare how well Agentgateway and LiteLLM can
 
 This is part 2 of the series. It covers the OPA policy model shared by both gateways, which decides
 which MCP tools each agent gets.
+Check out [part 1](/en/posts/mcp-gw-part-1) for the full list of requirements and decisions made.
 
 ## Policy Model
 
