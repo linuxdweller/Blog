@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant A as Agent
+    participant P as MCP Gateway
+    participant O as OPA
+    participant U as Upstream MCP<br/>(k8s / grafana)
+
+    A->>P: MCP request + Bearer JWT
+    P->>P: verify signature, iss, aud, exp via JWKS
+    P->>O: JWT claims
+    O->>O: identity -> granted tools
+    O-->>P: allowed tools (or 403)
+    P->>P: filter tools/list, authorize tools/call
+    P->>U: call with backend credential
+    U-->>P: result
+    P-->>A: result

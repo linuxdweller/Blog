@@ -1,0 +1,27 @@
+flowchart TB
+    client["Agent"] --> svc
+
+    subgraph ns["Namespace telemetry-system"]
+        svc["Service"]
+
+        subgraph pod["Pod"]
+            direction TB
+            agw["agentgateway"]
+            opa["opa"]
+        end
+
+        cmcfg[/"ConfigMap<br/>config.yaml"/]
+        cmpol[/"ConfigMap<br/>authz.rego, packages.yaml"/]
+        gtok[/"Secret<br/>grafana token"/]
+    end
+
+    svc --> agw
+    cmcfg --> agw
+    cmpol --> opa
+    gtok --> agw
+
+    agw -->|"ext_authz gRPC"| opa
+
+    agw -->|"streamable HTTP"| k8s["kubernetes-mcp-server"]
+    agw -->|"SSE"| graf["grafana-mcp"]
+    agw -->|"JWKS"| auth["auth server"]

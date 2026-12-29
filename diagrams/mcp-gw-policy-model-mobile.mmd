@@ -1,0 +1,23 @@
+flowchart TD
+    subgraph claims["JWT claims"]
+        ns["kubernetes.io/namespace"]
+        sa["kubernetes.io/serviceaccount/name<br/>strip agent- -> agent"]
+    end
+
+    ns --> ident
+    sa --> ident
+    ident["identity<br/>{namespace, agent, sub, iss}"]
+
+    subgraph data["packages.yaml (OPA data.yaml)"]
+        bindings["bindings[]<br/>match: namespace / agent<br/>packages: [...]"]
+        packages["packages{}<br/>tools: [server/tool]<br/>includes: [package]"]
+    end
+
+    ident -->|every match key holds| matched["matched_bindings"]
+    bindings --> matched
+    matched --> granted["granted_packages"]
+    granted -->|graph.reachable over includes| resolved["resolved_packages"]
+    packages --> resolved
+    resolved --> allowed["allowed_tools"]
+    resolved --> result
+    allowed --> result{{"result<br/>allowed + headers<br/>x-tool-packages, x-allowed-tools<br/>else 403"}}

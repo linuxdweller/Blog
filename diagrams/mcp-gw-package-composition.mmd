@@ -1,0 +1,9 @@
+flowchart TD
+    observer --> k8s-read
+    observer --> grafana-read
+    k8s-admin --> k8s-read
+    grafana-sql --> grafana-read
+    k8s-read --- t1["14 k8s read tools"]
+    grafana-read --- t2["14 grafana read tools"]
+    k8s-admin --- t3["+ k8s/pods_delete"]
+    grafana-sql --- t4["+ grafana/query_sql"]

@@ -147,6 +147,64 @@ const a = 1;
     pre {
       direction: ltr !important;
     }
+    pre[class*="language-"] {
+      background-color: #24292e;
+      overflow-x: auto;
+      white-space: pre;
+      tab-size: 2;
+    }
+    pre[class*="language-"] code {
+      color: #e1e4e8;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .token.comment,
+    .token.prolog,
+    .token.doctype,
+    .token.cdata {
+      color: #6a737d;
+    }
+    .token.punctuation {
+      color: #e1e4e8;
+    }
+    .token.property,
+    .token.tag,
+    .token.constant,
+    .token.symbol,
+    .token.deleted,
+    .token.boolean,
+    .token.number,
+    .token.atrule,
+    .token.attr-name {
+      color: #79b8ff;
+    }
+    .token.selector,
+    .token.string,
+    .token.char,
+    .token.builtin,
+    .token.inserted,
+    .token.attr-value,
+    .token.url {
+      color: #9ecbff;
+    }
+    .token.operator,
+    .token.entity,
+    .token.keyword,
+    .token.important {
+      color: #f97583;
+    }
+    .token.function,
+    .token.class-name,
+    .token.variable,
+    .token.regex {
+      color: #b392f0;
+    }
+    .token.bold {
+      font-weight: 700;
+    }
+    .token.italic {
+      font-style: italic;
+    }
     pre,
     pre *,
     code,
@@ -169,7 +227,7 @@ const a = 1;
          showing the first line. */
       overflow-anchor: none;
     }
-    /* Without this, overflow-x: auto (set inline by Shiki) makes browsers
+    /* Without this, overflow-x: auto makes browsers
        treat overflow-y as auto too, letting the preview scroll internally
        instead of being a fixed, clipped peek. */
     .code-fold-wrapper[data-collapsed="true"] pre {
@@ -289,12 +347,14 @@ const a = 1;
   const LINE_LIMIT = 8;
 
   function setupCodeFolding() {
-    document.querySelectorAll<HTMLPreElement>("pre.astro-code").forEach((pre) => {
+    document.querySelectorAll<HTMLPreElement>('pre[class*="language-"]').forEach((pre) => {
       if (pre.dataset.foldInit) return;
       pre.dataset.foldInit = "true";
 
-      const lines = pre.querySelectorAll(":scope > code > .line");
-      if (lines.length <= LINE_LIMIT) return;
+      const code = pre.querySelector<HTMLElement>(":scope > code");
+      if (!code) return;
+      const lineCount = (code.textContent ?? "").replace(/\n$/, "").split("\n").length;
+      if (lineCount <= LINE_LIMIT) return;
 
       const wrapper = document.createElement("div");
       wrapper.className = "code-fold-wrapper";
@@ -306,14 +366,12 @@ const a = 1;
       fade.className = "code-fold-fade";
       pre.appendChild(fade);
 
-      const lastVisibleLine = lines[LINE_LIMIT - 1];
+      const lineHeight = code.getBoundingClientRect().height / lineCount;
       const collapsedHeight =
-        lastVisibleLine.getBoundingClientRect().bottom -
-        pre.getBoundingClientRect().top +
-        12;
+        parseFloat(getComputedStyle(pre).paddingTop) + LINE_LIMIT * lineHeight + 12;
       pre.style.maxHeight = `${collapsedHeight}px`;
 
-      const hiddenCount = lines.length - LINE_LIMIT;
+      const hiddenCount = lineCount - LINE_LIMIT;
       const collapsedLabel = `Show ${hiddenCount} more line${hiddenCount === 1 ? "" : "s"}`;
       const expandedLabel = "Show less";
 

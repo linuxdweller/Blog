@@ -18,6 +18,9 @@ export default defineConfig({
       he: "en",
     },
   },
+  markdown: {
+    syntaxHighlight: "prism",
+  },
   output: "static",
   experimental: {
     svg: true,
