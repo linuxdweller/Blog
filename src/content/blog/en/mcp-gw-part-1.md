@@ -1,5 +1,5 @@
 ---
-title: "MCP Is Cool: Connecting Thousands Of Agents To Vital Systems (Part 1)"
+title: "MCP At Scale: Connecting Thousands Of Agents To Vital Systems (Part 1)"
 date: "2026-02-03"
 tag: { displayName: "K8s", uriName: "k8s" }
 description: "Connecting thousands of agents to vital systems via MCP is pretty simple (not)"

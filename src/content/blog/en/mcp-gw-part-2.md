@@ -1,5 +1,5 @@
 ---
-title: "MCP Is Cool: Connecting Thousands Of Agents To Vital Systems (Part 2)"
+title: "MCP At Scale: Connecting Thousands Of Agents To Vital Systems (Part 2)"
 date: "2026-12-29"
 tag: { displayName: "K8s", uriName: "k8s" }
 description: "An OPA policy model which maps agent JWT claims to MCP tool packages"
