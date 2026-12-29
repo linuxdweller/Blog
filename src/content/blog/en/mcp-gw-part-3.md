@@ -100,11 +100,11 @@ It saves us from writing code for running checks against the policy and keeps th
 
 ## Testing Locally With Kind
 
-[`hack/kind-up.sh`](https://github.com/linuxdweller/mcp-gw/blob/main/hack/kind-up.sh) and [`testbed/`](https://github.com/linuxdweller/mcp-gw/tree/main/testbed) run the gateway locally against mock MCP servers (`testbed/mock/mock_mcp.py`, services `mock-k8s` and `mock-grafana` in namespace `testbed`) and the mock auth server.
+[`hack/kind-up.sh`](https://github.com/linuxdweller/mcp-gw/blob/main/hack/kind-up.sh) and [`testbed/`](https://github.com/linuxdweller/mcp-gw/tree/main/testbed) run the gateway locally against mock MCP servers ([`testbed/mock/mock_mcp.py`](https://github.com/linuxdweller/mcp-gw/blob/main/testbed/mock/mock_mcp.py), services `mock-k8s` and `mock-grafana` in namespace `testbed`) and the mock auth server.
 
 [`tests/test_gateway.py`](https://github.com/linuxdweller/mcp-gw/blob/main/tests/test_gateway.py) gets its RS256 tokens from the mock auth server, with the same claim shape as Kubernetes ServiceAccount tokens. It checks that each agent sees exactly its tools, and that the wrong audience, an expired token, an unknown issuer and an unreachable OPA are all rejected.
 
-`GATEWAYS=agentgateway hack/test.sh` runs the whole suite.
+[`GATEWAYS=agentgateway hack/test.sh`](https://github.com/linuxdweller/mcp-gw/blob/main/hack/test.sh) runs the whole suite.
 
 ## Next Steps
 

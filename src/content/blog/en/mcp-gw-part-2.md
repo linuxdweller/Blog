@@ -13,9 +13,11 @@ This is part 2 of the series. It covers the OPA policy model shared by both gate
 which MCP tools each agent gets.
 Check out [part 1](/en/posts/mcp-gw-part-1) for the full list of requirements and decisions made.
 
+All the code behind this series lives in [linuxdweller/mcp-gw](https://github.com/linuxdweller/mcp-gw), if you'd rather just read that.
+
 ## Policy Model
 
-`opa/packages.yaml` defines tool packages and their bindings to specific agents:
+[`opa/packages.yaml`](https://github.com/linuxdweller/mcp-gw/blob/main/opa/packages.yaml) defines tool packages and their bindings to specific agents:
 
 ```yaml
 packages:
@@ -74,7 +76,7 @@ Packages can be composed from other packages with `includes`. In the above examp
   <img src="/mcp-gw-package-composition.svg" alt="Package composition: observer includes k8s-read and grafana-read, k8s-admin includes k8s-read and adds k8s/pods_delete, grafana-sql includes grafana-read and adds grafana/query_sql.">
 </picture>
 
-`opa/packages.yaml` also contains bindings from tool packages to specific agents:
+[`opa/packages.yaml`](https://github.com/linuxdweller/mcp-gw/blob/main/opa/packages.yaml) also contains bindings from tool packages to specific agents:
 
 ```yaml
 bindings:
@@ -113,7 +115,7 @@ We bind based on the _agent name_ and _K8s namespace_ claims on each agent's JWT
 | `gitops-reviewer` | reviewers     | gitops-reviewer | grafana-read |
 | `cluster-admin`   | cluster-admin | cluster-admin   | k8s-admin    |
 
-[authz.rego](https://github.com/linuxdweller/mcp-gw/blob/main/opa/authz.rego) enforces the binding via the following OPA policy. Given a JWT's claims and `opa/packages.yaml`, it returns a list of allowed tools:
+[authz.rego](https://github.com/linuxdweller/mcp-gw/blob/main/opa/authz.rego) enforces the binding via the following OPA policy. Given a JWT's claims and [`opa/packages.yaml`](https://github.com/linuxdweller/mcp-gw/blob/main/opa/packages.yaml), it returns a list of allowed tools:
 
 ```rego
 package opa.authz

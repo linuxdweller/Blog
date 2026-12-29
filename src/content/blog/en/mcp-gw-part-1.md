@@ -9,6 +9,8 @@ description: "Connecting thousands of agents to vital systems via MCP is pretty 
 
 We take a list of requirements and compare how well Agentgateway and LiteLLM can handle them.
 
+All the code behind this series lives in [linuxdweller/mcp-gw](https://github.com/linuxdweller/mcp-gw), if you'd rather just read that.
+
 Our goal is to supply thousands of agents with the right set of MCP tools they each need in a scalable way.
 
 Tool access per agent is defined in a single place at the gateway. It is managed by the platform
