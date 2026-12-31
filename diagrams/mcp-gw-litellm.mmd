@@ -1,0 +1,31 @@
+flowchart TB
+    client["Agent"] --> svc
+
+    subgraph ns["Namespace litellm"]
+        svc["Service"]
+
+        subgraph pod["Pod"]
+            direction TB
+            llm["litellm"]
+            opa["opa"]
+        end
+
+        cmauth[/"ConfigMap<br/>custom_auth.py"/]
+        cmpol[/"ConfigMap<br/>authz.rego, packages.yaml"/]
+        sec[/"Secrets<br/>master key, salt, MCP credentials"/]
+        pg[("Postgres<br/>StatefulSet")]
+        mig["Job<br/>migrations"]
+    end
+
+    svc --> llm
+    cmauth --> llm
+    cmpol --> opa
+    sec --> llm
+
+    llm -->|"REST"| opa
+    llm -->|"Prisma"| pg
+    mig -->|"schema"| pg
+
+    llm -->|"streamable HTTP"| k8s["kubernetes-mcp-server"]
+    llm -->|"SSE"| graf["grafana-mcp"]
+    llm -->|"JWKS"| auth["auth server"]

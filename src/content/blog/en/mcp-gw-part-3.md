@@ -9,7 +9,7 @@ description: "An Agentgateway-based MCP gateway which authorizes every tool call
 
 We take a list of requirements and compare how well Agentgateway and LiteLLM can handle them.
 
-This is part 3 of the series. It is focused on using Agentgateway as an MCP gateway per the requirements
+This is part 3 of the series. It is focused on using [Agentgateway](https://agentgateway.dev/) as an MCP gateway per the requirements
 and decisions covered in [part 1](/en/posts/mcp-gw-part-1) and the policy model covered in [part 2](/en/posts/mcp-gw-part-2).
 
 ## Request Flow
@@ -30,7 +30,7 @@ To read more about the OPA policy and how it works, check out [part 2](/en/posts
 
 ## Agentgateway Deployment
 
-This is the K8s resources diagram for the full deployment. It consists of a single pod with two containers and ConfigMaps:
+This is the K8s resources diagram for the full deployment. It consists of a single pod with two containers and ConfigMaps ([`agentgateway/ops`](https://github.com/linuxdweller/mcp-gw/tree/main/agentgateway/ops)):
 
 <picture>
   <source media="(max-width: 640px)" srcset="/mcp-gw-agentgateway-mobile.svg">
@@ -44,12 +44,12 @@ Each container is doing a different job:
 | `agentgateway` | `agentgateway:v1.8.1` | MCP proxy on `:3000` (tools exposed as `k8s/...`, `grafana/...`) |
 | `opa`          | `opa:1.23.3-envoy`    | Envoy ext_authz gRPC plugin on `:9191`, path `opa/authz/result`  |
 
-`opa:1.23.3-envoy` is the official OPA plugin for Envoy.
+`opa:1.23.3-envoy` is the [official OPA plugin for Envoy](https://github.com/open-policy-agent/opa-envoy-plugin).
 Even though Agentgateway is not Envoy-based, it can use Envoy external authorization plugins.
 
 ## The Agentgateway Config Is Almost Nothing
 
-This is how Agentgateway's config looks. I really adore how tiny and readable it is:
+This is how Agentgateway's config looks ([`agentgateway/config.yaml.tmpl`](https://github.com/linuxdweller/mcp-gw/blob/main/agentgateway/config.yaml.tmpl)). I really adore how tiny and readable it is:
 
 ```yaml
 # yaml-language-server: $schema=https://agentgateway.dev/schema/config
@@ -108,4 +108,4 @@ It saves us from writing code for running checks against the policy and keeps th
 
 ## Next Steps
 
-In [part 4](insert part 4 link) we will build the same thing with LiteLLM and compare the two.
+In [part 4](/en/posts/mcp-gw-part-4) we will build the same thing with LiteLLM and compare the two.

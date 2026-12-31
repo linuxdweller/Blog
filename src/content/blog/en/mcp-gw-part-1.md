@@ -89,4 +89,4 @@ Then, an OPA policy which maps claims to available tools will decide which tools
 
 ## Next Steps
 
-Check out [part 2](/en/posts/mcp-gw-part-2) for the policy model shared by both solutions. [Part 3](/en/posts/mcp-gw-part-3) covers the Agentgateway-based solution. For the LiteLLM-based solution, check out [part 4](insert part 4 link).
+Check out [part 2](/en/posts/mcp-gw-part-2) for the policy model shared by both solutions. [Part 3](/en/posts/mcp-gw-part-3) covers the Agentgateway-based solution. For the LiteLLM-based solution, check out [part 4](/en/posts/mcp-gw-part-4).
