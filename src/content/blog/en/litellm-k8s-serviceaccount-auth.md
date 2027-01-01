@@ -2,7 +2,7 @@
 title: "No More LiteLLM API Keys: Auth with Kubernetes Service Accounts"
 date: "2026-10-23"
 tag: { displayName: "K8s", uriName: "k8s" }
-description: ""
+description: "Authenticate to LiteLLM with a Kubernetes service account token instead of virtual API keys"
 ---
 
 **This article is fully human written. No LLM was used to generate any of the text.**

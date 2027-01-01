@@ -58,6 +58,8 @@ const posts_ = posts.map((post) => {
     title: post.data.title,
     date: post.data.date,
     slug,
+    description: post.data.description,
+    series: post.data.series,
     tagDisplayName: post.data.tag.displayName,
   };
 });

@@ -4,6 +4,8 @@ import { existsSync } from "fs";
 import { join } from "path";
 
 import Layout from "../../../layouts/Layout.astro";
+import SeriesBanner from "../../../components/series/SeriesBanner.astro";
+import SeriesNav from "../../../components/series/SeriesNav.astro";
 import { useTranslations, type Locale } from "../../../i18n";
 import { getAbsoluteLocaleUrl } from "astro:i18n";
 
@@ -30,6 +32,18 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+const series = post.data.series;
+const lang = post.id.split("/")[0];
+const parts = series
+  ? (await getCollection("blog"))
+      .filter(
+        (p) =>
+          p.id.startsWith(`${lang}/`) && p.data.series?.slug === series.slug,
+      )
+      .sort((a, b) => a.data.series!.order - b.data.series!.order)
+  : [];
+const partIndex = parts.findIndex((p) => p.id === post.id);
 
 const path = post.id.split("/").splice(1).join("/");
 
@@ -337,10 +351,12 @@ const a = 1;
       border-style: dashed;
     }
   </style>
+  {series && <SeriesBanner name={series.name} parts={parts} current={partIndex} />}
   <h1>
     {post.data.title}
   </h1>
   <Content />
+  {series && <SeriesNav parts={parts} current={partIndex} />}
 </Layout>
 
 <script>

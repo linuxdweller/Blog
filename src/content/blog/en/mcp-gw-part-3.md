@@ -1,6 +1,7 @@
 ---
 title: "MCP At Scale: Connecting Thousands Of Agents To Vital Systems (Part 3)"
 date: "2026-12-29"
+series: { name: "MCP At Scale: Connecting Thousands Of Agents To Vital Systems", slug: "mcp-at-scale", order: 3 }
 tag: { displayName: "K8s", uriName: "k8s" }
 description: "An Agentgateway-based MCP gateway which authorizes every tool call with an OPA policy"
 ---

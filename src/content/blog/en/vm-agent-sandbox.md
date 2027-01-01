@@ -2,7 +2,7 @@
 title: "Autopilot for Coding Agents Without Handing Over Your Homelab"
 date: "2026-10-21"
 tag: { displayName: "K8s", uriName: "k8s" }
-description: "Autopilot for Coding Agents Without Handing Over Your Homelab"
+description: "Running autonomous coding agents on your homelab inside VM sandboxes, without exposing your network, data or keys"
 ---
 
 **This article is fully human written. No LLM was used to generate any of the text.**

@@ -28,6 +28,8 @@ const posts = currentLocalePages.map((page) => {
     title: page.props.data.title,
     date: page.props.data.date,
     slug: page.params.slug as string,
+    description: page.props.data.description,
+    series: page.props.data.series,
     tagDisplayName: page.props.data.tag.displayName,
   };
 });

@@ -1,6 +1,7 @@
 ---
 title: "MCP At Scale: Connecting Thousands Of Agents To Vital Systems (Part 2)"
 date: "2026-12-28"
+series: { name: "MCP At Scale: Connecting Thousands Of Agents To Vital Systems", slug: "mcp-at-scale", order: 2 }
 tag: { displayName: "K8s", uriName: "k8s" }
 description: "An OPA policy model which maps agent JWT claims to MCP tool packages"
 ---

@@ -1,6 +1,7 @@
 ---
 title: "Agent Router: A K8s Native AI Gateway (Part 1)"
 date: "2026-09-22"
+series: { name: "Agent Router: A K8s Native AI Gateway", slug: "agent-router", order: 1 }
 tag: { displayName: "K8s", uriName: "k8s" }
 description: "Operating an AI gateway entirely with K8s Custom Resources"
 ---

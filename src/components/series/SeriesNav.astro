@@ -1,0 +1,61 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { useTranslations, type Locale } from "../../i18n";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  parts: CollectionEntry<"blog">[];
+  current: number;
+}
+
+const { parts, current } = Astro.props;
+const locale = Astro.currentLocale as Locale;
+const t = useTranslations(locale);
+const href = (id: string) =>
+  getRelativeLocaleUrl(locale, `/posts/${id.split("/").slice(1).join("/")}`);
+const prev = parts[current - 1];
+const next = parts[current + 1];
+const isRtl = locale === "he";
+---
+
+<nav
+  class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-9"
+  aria-label={t({ en: "Series navigation", he: "ניווט בסדרה" })}
+>
+  {
+    prev ? (
+      <a
+        href={href(prev.id)}
+        hreflang={locale}
+        class="block bg-[#ecebe4] rounded-lg px-5 py-4"
+        style="text-decoration: none"
+      >
+        <div class="text-[13px] font-bold tracking-wider uppercase text-fg-200" style="text-decoration: none">
+          {isRtl ? "→" : "←"}{" "}
+          {t({ en: `Previous · Part ${current}`, he: `הקודם · חלק ${current}` })}
+        </div>
+        <div class="font-bold" style="font-size: 16px; line-height: 1.3">{prev.data.description}</div>
+      </a>
+    ) : (
+      <div />
+    )
+  }
+  {
+    next ? (
+      <a
+        href={href(next.id)}
+        hreflang={locale}
+        class="block bg-[#ecebe4] rounded-lg px-5 py-4 sm:text-end"
+        style="text-decoration: none"
+      >
+        <div class="text-[13px] font-bold tracking-wider uppercase text-fg-200" style="text-decoration: none">
+          {t({ en: `Next · Part ${current + 2}`, he: `הבא · חלק ${current + 2}` })}{" "}
+          {isRtl ? "←" : "→"}
+        </div>
+        <div class="font-bold" style="font-size: 16px; line-height: 1.3">{next.data.description}</div>
+      </a>
+    ) : (
+      <div />
+    )
+  }
+</nav>

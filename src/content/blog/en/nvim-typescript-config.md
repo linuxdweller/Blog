@@ -2,7 +2,7 @@
 title: "TypeScript with Neovim: The ultimate config guide"
 date: "2025-07-02"
 tag: { displayName: "Neovim", uriName: "neovim" }
-description: ""
+description: "A complete Neovim configuration for TypeScript development in Node, React, Angular and Astro projects"
 ---
 
 [Skip the fuss and see the full configuration.](#the-full-config)

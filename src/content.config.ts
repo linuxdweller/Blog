@@ -7,6 +7,13 @@ const blogCollection = defineCollection({
     title: z.string(),
     date: z.string().date(),
     description: z.string(),
+    series: z
+      .strictObject({
+        name: z.string(),
+        slug: z.string(),
+        order: z.number().int().positive(),
+      })
+      .optional(),
     tag: z.strictObject({
       displayName: z.string(),
       uriName: z.string(),
